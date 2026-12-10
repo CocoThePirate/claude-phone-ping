@@ -1,6 +1,11 @@
 # phone-ping
 
-A Claude Code plugin that sends a push notification to your phone (through [ntfy](https://ntfy.sh)) whenever Claude finishes a reply — handy when you've tabbed away from the terminal or desktop app.
+A Claude Code plugin that sends a push notification to your phone (through [ntfy](https://ntfy.sh)) so you don't have to watch the terminal.
+
+You get a ping when:
+- **Claude finishes a reply**, showing the *end* of the reply (usually where the decision or question is).
+- **Claude needs you**: a permission prompt or a question is waiting (high priority).
+- **A background task reports back**, as long as it's been longer than your minimum time since you last typed a message.
 
 ## Setup
 
@@ -17,7 +22,8 @@ A Claude Code plugin that sends a push notification to your phone (through [ntfy
 ### Troubleshooting
 
 - Nothing arrives: check the topic matches exactly in the app and in the plugin settings, and that the phone has notification permission for ntfy.
-- Run `claude --debug` to see any `phone-ping` errors.
+- Turn on the `debug` option, reproduce the problem, then read `phone-ping.log` in your temp folder (`%TEMP%` on Windows, `/tmp` on macOS/Linux).
+- After updating the plugin, run `/plugin marketplace update phone-ping`, then `/plugin update phone-ping@phone-ping`, then `/reload-plugins`.
 
 ## Requirements
 
@@ -29,12 +35,15 @@ A Claude Code plugin that sends a push notification to your phone (through [ntfy
 | --- | --- | --- |
 | `topic` | – (required) | Your ntfy topic. Anyone who knows it can read your notifications, so keep it secret. |
 | `server` | `https://ntfy.sh` | Use your own server if you self-host. |
-| `minSeconds` | `0` | Only notify for replies that took at least this long. |
-| `includePreview` | `true` | Include the start of Claude's reply. Turn off to send just "Claude replied." |
+| `minSeconds` | `0` | Only send "finished" pings when at least this long has passed since your last message. Background-task updates count from your last message, not from the update itself. |
+| `includePreview` | `true` | Include the end of Claude's reply. Off sends just "Claude replied." |
+| `previewChars` | `250` | How much of the end of the reply to include. |
+| `notifyOnInput` | `true` | Also ping when Claude is waiting for a permission or an answer. |
+| `debug` | `false` | Log what the hook does to `phone-ping.log` in your temp folder, for troubleshooting. |
 
 ## Privacy
 
-With previews on, the first 300 characters of each reply are sent to the ntfy server. Use `includePreview: false` or a self-hosted server if that matters.
+With previews on, the last `previewChars` characters of each reply are sent to the ntfy server. Use `includePreview: false` or a self-hosted server if that matters.
 
 ## License
 

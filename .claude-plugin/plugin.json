@@ -1,6 +1,6 @@
 {
   "name": "phone-ping",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Push a notification to your phone (via ntfy) when Claude finishes a reply.",
   "userConfig": {
     "topic": {
@@ -26,6 +26,24 @@
       "title": "Include message preview",
       "description": "Put the start of Claude's reply in the notification. Turn off to send only a generic 'Claude replied'.",
       "default": true
+    },
+    "previewChars": {
+      "type": "number",
+      "title": "Preview length (characters)",
+      "description": "How much of the END of Claude's reply to include in the notification.",
+      "default": 250
+    },
+    "notifyOnInput": {
+      "type": "boolean",
+      "title": "Notify when Claude needs you",
+      "description": "Also ping when Claude is waiting for a permission or an answer, not just when it finishes.",
+      "default": true
+    },
+    "debug": {
+      "type": "boolean",
+      "title": "Debug log",
+      "description": "Write what the hook does to phone-ping.log in your temp folder. Leave off unless troubleshooting.",
+      "default": false
     }
   }
 }
