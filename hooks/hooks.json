@@ -1,1 +1,10 @@
-{ "modules": ["./register.ts"] }
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/notify.js\" start" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/notify.js\" stop" } ] }
+    ]
+  }
+}

@@ -19,6 +19,10 @@ A Claude Code plugin that sends a push notification to your phone (through [ntfy
 - Nothing arrives: check the topic matches exactly in the app and in the plugin settings, and that the phone has notification permission for ntfy.
 - Run `claude --debug` to see any `phone-ping` errors.
 
+## Requirements
+
+[Node.js](https://nodejs.org) 18+ on your PATH (used by the hook script).
+
 ## Options
 
 | Option | Default | Meaning |

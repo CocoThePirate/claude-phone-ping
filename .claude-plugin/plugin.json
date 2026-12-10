@@ -1,6 +1,6 @@
 {
   "name": "phone-ping",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Push a notification to your phone (via ntfy) when Claude finishes a reply.",
   "userConfig": {
     "topic": {
