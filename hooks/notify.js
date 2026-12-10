@@ -23,14 +23,23 @@ const opt = (k, d) => {
   return v === undefined || v === '' ? d : String(v)
 }
 
+// Runtime files live in a private folder, not the shared temp folder: on a shared Linux machine
+// another user could plant a symlink there and make the hook overwrite or truncate their target.
+const DIR = path.join(os.homedir(), '.claude', 'phone-ping')
+const privateDir = () => {
+  fs.mkdirSync(DIR, { recursive: true, mode: 0o700 })
+  try { fs.chmodSync(DIR, 0o700) } catch {}
+}
+
 // Debug log: off unless the `debug` option is on. Capped so it can never grow without bound.
-const LOG = path.join(os.tmpdir(), 'phone-ping.log')
+const LOG = path.join(DIR, 'phone-ping.log')
 const debug = opt('debug', 'false') === 'true'
 const log = m => {
   if (!debug) return
   try {
+    privateDir()
     if (fs.existsSync(LOG) && fs.statSync(LOG).size > 200_000) fs.truncateSync(LOG, 0)
-    fs.appendFileSync(LOG, `${new Date().toISOString()} ${m}\n`)
+    fs.appendFileSync(LOG, `${new Date().toISOString()} ${m}\n`, { mode: 0o600 })
   } catch {}
 }
 
@@ -47,12 +56,13 @@ const isSystemWakeup = p => /<task-notification|SYSTEM NOTIFICATION|<system-remi
 async function main() {
   const input = JSON.parse(raw || '{}')
   const sid = String(input.session_id || 'unknown').replace(/[^\w-]/g, '')
-  const stamp = path.join(os.tmpdir(), `phone-ping-${sid}.start`)
+  const stamp = path.join(DIR, `${sid}.start`)
 
   if (mode === 'start') {
     const prompt = String(input.prompt || '')
     if (isSystemWakeup(prompt)) return log('start: system wake-up, clock not reset')
-    fs.writeFileSync(stamp, String(Date.now()))
+    privateDir()
+    fs.writeFileSync(stamp, String(Date.now()), { mode: 0o600 })
     return log('start: clock reset by your message')
   }
 

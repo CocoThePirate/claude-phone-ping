@@ -1,6 +1,6 @@
 {
   "name": "phone-ping",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Push a notification to your phone (via ntfy) when Claude finishes a reply.",
   "userConfig": {
     "topic": {
@@ -42,7 +42,7 @@
     "debug": {
       "type": "boolean",
       "title": "Debug log",
-      "description": "Write what the hook does to phone-ping.log in your temp folder. Leave off unless troubleshooting.",
+      "description": "Write what the hook does to ~/.claude/phone-ping/phone-ping.log. Leave off unless troubleshooting.",
       "default": false
     },
     "priority": {
