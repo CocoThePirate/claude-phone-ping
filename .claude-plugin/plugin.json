@@ -1,0 +1,31 @@
+{
+  "name": "phone-ping",
+  "version": "0.1.0",
+  "description": "Push a notification to your phone (via ntfy) when Claude finishes a reply.",
+  "userConfig": {
+    "topic": {
+      "type": "string",
+      "title": "ntfy topic",
+      "description": "Your private ntfy topic name. Pick something hard to guess and subscribe to it in the ntfy phone app.",
+      "required": true
+    },
+    "server": {
+      "type": "string",
+      "title": "ntfy server",
+      "description": "ntfy server URL (use your own if you self-host).",
+      "default": "https://ntfy.sh"
+    },
+    "minSeconds": {
+      "type": "number",
+      "title": "Minimum turn length (seconds)",
+      "description": "Only notify when a reply took at least this long. 0 notifies every time.",
+      "default": 0
+    },
+    "includePreview": {
+      "type": "boolean",
+      "title": "Include message preview",
+      "description": "Put the start of Claude's reply in the notification. Turn off to send only a generic 'Claude replied'.",
+      "default": true
+    }
+  }
+}

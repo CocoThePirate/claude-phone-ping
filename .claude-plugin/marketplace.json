@@ -1,0 +1,7 @@
+{
+  "name": "phone-ping",
+  "owner": { "name": "CocoThePirate" },
+  "plugins": [
+    { "name": "phone-ping", "source": "./", "description": "Push a notification to your phone (via ntfy) when Claude finishes a reply." }
+  ]
+}
