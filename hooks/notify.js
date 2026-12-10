@@ -65,7 +65,7 @@ async function main() {
     const elapsed = Date.now() - since
     if (elapsed < minMs) return log(`stop: skipped, ${elapsed}ms since your last message`)
     const body = opt('includePreview', 'true') !== 'false' ? preview(lastAnswer(input)) : ''
-    return send(input, { body: body || 'Claude replied.', tags: 'speech_balloon' })
+    return send(input, { body: body || 'Claude replied.', tags: 'speech_balloon', priority: level() })
   }
 
   if (mode === 'attention') {
@@ -77,9 +77,15 @@ async function main() {
       title: 'needs you',
       body: String(input.message || 'Claude needs your attention.').slice(0, 300),
       tags: 'raised_hand',
-      priority: 'high',
+      priority: Math.max(4, level()), // never quieter than "high"
     })
   }
+}
+
+// ntfy priority 1-5 (3 is ntfy's default).
+function level() {
+  const n = Math.round(Number(opt('priority', '4')))
+  return n >= 1 && n <= 5 ? n : 4
 }
 
 async function send(input, { title = 'replied', body, tags, priority }) {
@@ -95,7 +101,7 @@ async function send(input, { title = 'replied', body, tags, priority }) {
 
   const res = await fetch(`${server}/${encodeURIComponent(topic)}`, {
     method: 'POST',
-    headers: { Title: header, Tags: tags, ...(priority ? { Priority: priority } : {}) },
+    headers: { Title: header, Tags: tags, Priority: String(priority) },
     body,
     signal: AbortSignal.timeout(10000),
   })

@@ -1,6 +1,6 @@
 {
   "name": "phone-ping",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Push a notification to your phone (via ntfy) when Claude finishes a reply.",
   "userConfig": {
     "topic": {
@@ -44,6 +44,12 @@
       "title": "Debug log",
       "description": "Write what the hook does to phone-ping.log in your temp folder. Leave off unless troubleshooting.",
       "default": false
+    },
+    "priority": {
+      "type": "number",
+      "title": "Notification priority (1-5)",
+      "description": "ntfy priority for 'finished' pings: 1 min, 3 default, 4 high, 5 urgent. Higher priorities are more likely to alert reliably, especially on iPhone.",
+      "default": 4
     }
   }
 }

@@ -21,6 +21,8 @@ You get a ping when:
 
 ### Troubleshooting
 
+- **Notifications show up in the ntfy app but your phone doesn't alert (common on iPhone):** this is a limitation of ntfy's iOS app, which relies on silent pushes that iOS may delay or drop. Turn on Background App Refresh and turn off Low Power Mode, and try `priority` 5.
+
 - Nothing arrives: check the topic matches exactly in the app and in the plugin settings, and that the phone has notification permission for ntfy.
 - Turn on the `debug` option, reproduce the problem, then read `phone-ping.log` in your temp folder (`%TEMP%` on Windows, `/tmp` on macOS/Linux).
 - After updating the plugin, run `/plugin marketplace update phone-ping`, then `/plugin update phone-ping@phone-ping`, then `/reload-plugins`.
@@ -37,6 +39,7 @@ You get a ping when:
 | `server` | `https://ntfy.sh` | Use your own server if you self-host. |
 | `minSeconds` | `0` | Only send "finished" pings when at least this long has passed since your last message. Background-task updates count from your last message, not from the update itself. |
 | `includePreview` | `true` | Include the end of Claude's reply. Off sends just "Claude replied." |
+| `priority` | `4` | ntfy priority for "finished" pings (1 min, 3 default, 4 high, 5 urgent). Higher priorities are more likely to alert reliably, especially on iPhone. "Needs you" pings are always at least 4. |
 | `previewChars` | `250` | How much of the end of the reply to include. |
 | `notifyOnInput` | `true` | Also ping when Claude is waiting for a permission or an answer. |
 | `debug` | `false` | Log what the hook does to `phone-ping.log` in your temp folder, for troubleshooting. |
